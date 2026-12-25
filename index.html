@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vessel sizing datasheet</title>
+<meta name="claude:search" content="Process vessel sizing calculator for chemical and process engineers. Enter liquids, flowrates, hold-up, L/D and head type to size a vertical or horizontal vessel or drum, its nozzles, wall thickness and insulation, and to check whether a vortex breaker is needed. Tick engineering notes, fill in project details and save an equipment datasheet as PDF. White form beside a red-oxide panel with a dimensioned vessel drawing.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Vessel sizing datasheet</h1>
+  <div class="tools">
+    <label class="pick"><span>Start from</span><select id="preset"></select></label>
+    <button id="undo" type="button" disabled>Undo</button>
+    <button id="open" type="button">Open case</button>
+    <button id="savecase" type="button">Save case</button>
+    <input id="file" type="file" accept=".json,application/json" hidden>
+  </div>
+</header>
+<main>
+  <aside aria-label="Sized vessel">
+    <div class="stage">
+      <p id="size" class="size" aria-live="polite"></p>
+      <div class="go"><button id="pdf" class="main" type="button">Save datasheet PDF</button><p id="msg" role="status"></p></div>
+      <svg id="draw" role="img" aria-label="Dimensioned sketch of the vessel"></svg>
+      <dl id="facts"></dl>
+      <div id="issues"></div>
+    </div>
+  </aside>
+  <form id="form" autocomplete="off" novalidate></form>
+</main>
+<script src="lib/jspdf.umd.min.js" defer></script>
+<script src="fluids.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="pdf.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>
